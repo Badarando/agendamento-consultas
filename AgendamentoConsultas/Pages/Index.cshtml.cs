@@ -57,11 +57,32 @@ namespace AgendamentoConsultas.Pages
                 DataNascimento = NovoPaciente.DataNascimento
             };
 
-            _pacienteService.Cadastrar(paciente);
+            try
+            {
+                _pacienteService.Cadastrar(paciente);
 
-            TempData["Mensagem"] = "Paciente cadastrado com sucesso!";
+                TempData["Mensagem"] = "Paciente cadastrado com sucesso!";
 
-            return RedirectToPage();
+                return RedirectToPage();
+            }
+            catch (IOException)
+            {
+                ModelState.AddModelError("",
+                    "Não foi possível gravar os dados no arquivo CSV.");
+
+                Pacientes = _pacienteService.ListarTodos();
+
+                return Page();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                ModelState.AddModelError("",
+                    "Sem permissão para gravar no arquivo CSV.");
+
+                Pacientes = _pacienteService.ListarTodos();
+
+                return Page();
+            }
         }
     }
 }
