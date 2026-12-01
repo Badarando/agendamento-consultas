@@ -1,4 +1,6 @@
 using AgendamentoConsultas.Services;
+using AgendamentoConsultas.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace AgendamentoConsultas
 {
@@ -10,7 +12,10 @@ namespace AgendamentoConsultas
 
             // Add services to the container.
             builder.Services.AddRazorPages();
-            builder.Services.AddSingleton<PacienteService>();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlite(
+            builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddScoped<PacienteService>();
 
             var app = builder.Build();
 

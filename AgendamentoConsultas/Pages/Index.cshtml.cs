@@ -1,9 +1,9 @@
-
 using AgendamentoConsultas.Models;
 using AgendamentoConsultas.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace AgendamentoConsultas.Pages
 {
@@ -65,6 +65,27 @@ namespace AgendamentoConsultas.Pages
 
                 return RedirectToPage();
             }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError("",
+                    "Não foi possível gravar os dados no banco de dados.");
+
+                Pacientes = _pacienteService.ListarTodos();
+
+                return Page();
+            }
+
+            /*
+             * IMPLEMENTAÇÃO ANTERIOR - TP4
+             * Persistência de dados utilizando arquivos CSV.
+            try
+            {
+                _pacienteService.Cadastrar(paciente);
+
+                TempData["Mensagem"] = "Paciente cadastrado com sucesso!";
+
+                return RedirectToPage();
+            }
             catch (IOException)
             {
                 ModelState.AddModelError("",
@@ -82,7 +103,7 @@ namespace AgendamentoConsultas.Pages
                 Pacientes = _pacienteService.ListarTodos();
 
                 return Page();
-            }
+            }*/
         }
     }
 }

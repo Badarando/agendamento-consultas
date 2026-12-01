@@ -1,4 +1,49 @@
-﻿using System.Globalization;
+﻿// IMPLEMENTAÇÃO ATUAL - TP5
+// Persistência utilizando Entity Framework Core e SQLite.
+
+using AgendamentoConsultas.Models;
+using AgendamentoConsultas.Data;
+
+namespace AgendamentoConsultas.Services
+{
+    public class PacienteService
+    {
+        private readonly AppDbContext _context;
+
+        public PacienteService(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public void Cadastrar(Paciente paciente)
+        {
+            _context.Pacientes.Add(paciente);
+            _context.SaveChanges();
+
+            // Teste de tratamento de exceção:
+            // Simulação de falha na persistência de dados.
+            /* throw new Microsoft.EntityFrameworkCore.DbUpdateException(
+         "Falha simulada na gravação do banco de dados."); */
+        }
+
+
+        public List<Paciente> ListarTodos()
+        {
+            return _context.Pacientes.ToList();
+        }
+    }
+}
+
+/*
+ * IMPLEMENTAÇÃO ANTERIOR - TP4
+ * Persistência de dados utilizando arquivos CSV.
+ *
+ * Código preservado para fins de documentação
+ * e demonstração da evolução do projeto.
+ */
+
+/*
+using System.Globalization;
 using AgendamentoConsultas.Models;
 
 
@@ -72,3 +117,4 @@ namespace AgendamentoConsultas.Services
         }
     }
 }
+*/ 
